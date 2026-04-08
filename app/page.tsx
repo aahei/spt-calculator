@@ -753,17 +753,12 @@ export default function SPTCalculator() {
                           </thead>
                           <tbody>
                             {results.dateRanges.map((range: DateRange, index: number) => {
-                              const arrival = range.arrivalDate ? new Date(range.arrivalDate) : null
-                              const departure = range.departureDate ? new Date(range.departureDate) : null
-                              const days =
-                                arrival && departure
-                                  ? Math.ceil((departure.getTime() - arrival.getTime()) / (1000 * 60 * 60 * 24)) + 1
-                                  : "N/A"
+                              const days = calculateDays(range.arrivalDate, range.departureDate)
 
                               return (
                                 <tr key={index} className="border-b last:border-0">
-                                  <td className="py-2">{arrival ? arrival.toLocaleDateString() : "N/A"}</td>
-                                  <td className="py-2">{departure ? departure.toLocaleDateString() : "N/A"}</td>
+                                  <td className="py-2">{formatDate(range.arrivalDate)}</td>
+                                  <td className="py-2">{formatDate(range.departureDate)}</td>
                                   <td className="text-right py-2">{days}</td>
                                 </tr>
                               )
